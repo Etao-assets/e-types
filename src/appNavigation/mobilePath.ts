@@ -99,4 +99,5 @@ export enum NAVIGATION {
   PIN_VERIFY = 'pin-verify',
   MY_REFERRALS = 'my-referrals',
   STORY_VIEWER = 'story-viewer',
+  ACCOUNT_VERIFICATION = 'account-verification', // Plan 56: every BSE check of an account that is not active yet (GET /ucc/verification)
 }

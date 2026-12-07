@@ -15,6 +15,8 @@ export enum FCMEventType {
   LUMPSUM_PAYMENT_FAILED = 'payment_failed',
   UCC_ACTIVE = 'ucc_active',
   UCC_AUTH_UCC = 'ucc_auth_ucc',
+  UCC_CHECK_FAILED = 'ucc_check_failed', // Plan 55: BSE could not verify one or more details of an account that is not active yet. Open the Account verification screen. No data besides `type`
+  UCC_OTP_REMINDER = 'ucc_otp_reminder', // Plan 55: BSE's OTP step is still unfinished 24 h after registration. Open the Account verification screen. No data besides `type`
   LUMPSUM_ORDER_CANCELLED = 'cancelled', // When a lumpsum order is cancelled (after 2FA)
   SXP_ACTIVE = 'sxp_active', // When client completes 2FA authentication for SIP registration
   SXP_ORDER_TRIGGERED = 'sxp_order_triggered', // When a SIP installment order is triggered
