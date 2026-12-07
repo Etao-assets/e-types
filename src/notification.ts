@@ -25,6 +25,8 @@ export const NotificationType = {
   UCC_SUBMITTED: 'UCC_SUBMITTED',
   UCC_APPROVED: 'UCC_APPROVED',
   UCC_REJECTED: 'UCC_REJECTED',
+  UCC_CHECK_FAILED: 'UCC_CHECK_FAILED', // plan 55: opens the Account verification screen
+  UCC_OTP_REMINDER: 'UCC_OTP_REMINDER', // plan 55: opens the Account verification screen
   // Goal
   GOAL_CREATED: 'GOAL_CREATED',
   GOAL_MILESTONE_REACHED: 'GOAL_MILESTONE_REACHED',
