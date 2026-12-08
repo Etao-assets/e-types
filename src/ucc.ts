@@ -32,6 +32,12 @@ export const UccDetailsSchema = z.object({
   uccStatus: z.nativeEnum(UCCStatus).nullable(),
   primaryProfileComplete: z.boolean(),
   primaryBankComplete: z.boolean(),
+  /**
+   * Plan 57: true while the investor may correct their name with POST
+   * /ucc/name (the account is not active and BSE has not confirmed the name
+   * against the PAN card). Absent from older servers: treat as false.
+   */
+  canCorrectName: z.boolean().optional(),
 });
 
 export const UccDetailsResponseSchema = z.object({
@@ -81,8 +87,24 @@ export const UccVerificationItemSchema = z.object({
   bseReason: z.string().nullable(),
   /** When BSE last ran the check (ISO 8601, UTC). null when BSE gave no time. */
   checkedAt: z.string().nullable(),
+  /**
+   * Plan 57: something the investor can do about this line inside the app.
+   * `kind` is one of the UCC_FIX_* values; an app ignores a kind it does not
+   * know. `text` is the sentence to show with the action. Absent or null:
+   * nothing to offer.
+   */
+  fix: z
+    .object({
+      kind: z.string(),
+      text: z.string(),
+    })
+    .nullable()
+    .optional(),
 });
 export type UccVerificationItem = z.infer<typeof UccVerificationItemSchema>;
+
+/** `fix.kind`: the investor can correct their name (POST /ucc/name). */
+export const UCC_FIX_CORRECT_NAME = 'correct_name';
 
 /**
  * GET /ucc/verification (plan 54): why the investor's BSE account (UCC) is
@@ -115,6 +137,42 @@ export const UccVerificationViewSchema = z.object({
   notice: z.string().nullable(),
 });
 export type UccVerificationView = z.infer<typeof UccVerificationViewSchema>;
+
+/** BSE's limits for a holder's whole name (first, middle and last name together). */
+export const UCC_NAME_MIN = 2;
+export const UCC_NAME_MAX = 70;
+
+/** A name as it is compared and sent: trimmed, every run of white space turned into one space. */
+export function normalizeUccName(value: string): string {
+  return value.trim().replace(/\s+/g, ' ');
+}
+
+/**
+ * POST /ucc/name (plan 57): the investor corrects their own name while the
+ * account is not active. The name is normalised first, then checked.
+ */
+export const UccNameCorrectionRequestSchema = z.object({
+  name: z
+    .string()
+    .transform(normalizeUccName)
+    .pipe(
+      z
+        .string()
+        .min(UCC_NAME_MIN, 'Type your full name exactly as on your PAN card.')
+        .max(UCC_NAME_MAX, `Your name can have at most ${UCC_NAME_MAX} characters.`),
+    ),
+});
+export type UccNameCorrectionRequest = z.infer<typeof UccNameCorrectionRequestSchema>;
+
+/**
+ * Answer of POST /ucc/name: the profile details and the account-verification
+ * view as they are after BSE accepted the correction.
+ */
+export const UccNameCorrectionResponseSchema = z.object({
+  details: UccDetailsSchema,
+  verification: UccVerificationViewSchema,
+});
+export type UccNameCorrectionResponse = z.infer<typeof UccNameCorrectionResponseSchema>;
 
 /** The short form inside GET /ucc/status (plan 54): enough for the red mark and for deciding to load the section. */
 export const UccVerificationStatusSchema = z.object({

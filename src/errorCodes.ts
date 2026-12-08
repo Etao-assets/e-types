@@ -47,6 +47,14 @@ export const errorCodes = {
   USER_NOT_FOUND: 'USER_NOT_FOUND',
   UNDERAGE: 'UNDERAGE', // date of birth is under MIN_AGE_YEARS (18) — registration and UCC DOB writes
 
+  // UCC name correction (POST /ucc/name)
+  UCC_NAME_LOCKED: 'UCC_NAME_LOCKED', // the name can no longer be corrected: account active, or BSE confirmed the name
+  UCC_NAME_UNCHANGED: 'UCC_NAME_UNCHANGED', // the name sent is the one already held
+  UCC_NAME_LIMIT_REACHED: 'UCC_NAME_LIMIT_REACHED', // too many corrections in 24 hours
+  UCC_NAME_CORRECTION_IN_PROGRESS: 'UCC_NAME_CORRECTION_IN_PROGRESS', // an earlier correction is still being sent
+  UCC_NAME_UPDATE_FAILED: 'UCC_NAME_UPDATE_FAILED', // BSE refused the new name
+  UCC_NAME_UPDATE_UNAVAILABLE: 'UCC_NAME_UPDATE_UNAVAILABLE', // BSE could not be reached, or the change could not be confirmed
+
   // Fixerra
   FIXERRA_ERROR: 'FIXERRA_ERROR',
   FIXERRA_REGISTER_USER_FAILED: 'FIXERRA_REGISTER_USER_FAILED',
