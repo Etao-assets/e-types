@@ -67,6 +67,7 @@ export enum FCMEventType {
   CONTEST_COUPON_REMINDER = 'CONTEST_COUPON_REMINDER', // The member has not scratched a sent coupon (data.couponId): 24 h after the send and 2 h before expiry; open the coupon
   CONTEST_AGE_UNLOCK_APPROVED = 'CONTEST_AGE_UNLOCK_APPROVED', // The admin approved the member's 18+ unlock request (ageUnlockRequest.ts): the 18+ question is asked again — refetch GET /auth/me. No data besides `type`
   CONTEST_AGE_UNLOCK_DECLINED = 'CONTEST_AGE_UNLOCK_DECLINED', // The admin declined the member's 18+ unlock request: still locked, a new request may be sent — refetch GET /contests/current. No data besides `type`
+  CONTACT_REQUEST_DONE = 'CONTACT_REQUEST_DONE', // Contact requests (contactRequest.ts): the team marked the person's request done. Open the Profile screen. No data besides `type`
 
   // Mutual fund redemption — BSE `order_new` type "r". Sent ONLY for an order
   // whose orderType is REDEMPTION; purchase and SIP pushes are unchanged. Every

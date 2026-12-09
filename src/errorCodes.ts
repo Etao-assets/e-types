@@ -132,4 +132,6 @@ export const errorCodes = {
   COUPON_REDEEMED_CANNOT_UNDO: 'COUPON_REDEEMED_CANNOT_UNDO', // admin Undo after a redeem
   COUPON_NOT_REVEALED: 'COUPON_NOT_REVEALED', // Redeem before scratching — the member must reveal the coupon first
   COUPON_SCRATCHED_CANNOT_UNDO: 'COUPON_SCRATCHED_CANNOT_UNDO', // admin Undo after a member scratched (the code is out)
+  CONTACT_REQUEST_ALREADY_OPEN: 'CONTACT_REQUEST_ALREADY_OPEN', // 409: the person already has an open contact request (contactRequest.ts)
+  CONTACT_REQUEST_ALREADY_DONE: 'CONTACT_REQUEST_ALREADY_DONE', // 409 (admin): the contact request was already marked done
 };
