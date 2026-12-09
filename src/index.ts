@@ -6,6 +6,7 @@ export * from './register';
 export * from './age';
 export * from './ageDeclaration';
 export * from './ageUnlockRequest';
+export * from './contactRequest';
 export * from './influencer';
 export * from './errorResponse';
 export * from './errorCodes';
