@@ -41,6 +41,8 @@ export const NotificationType = {
   // Invite Consent
   INVITE_CONSENT_REQUEST: 'INVITE_CONSENT_REQUEST',
   INVITE_CONSENT_DECLINED: 'INVITE_CONSENT_DECLINED',
+  // Contact requests (contactRequest.ts)
+  CONTACT_REQUEST_DONE: 'CONTACT_REQUEST_DONE', // the team marked the person's contact request done; opens the Profile screen
 } as const;
 
 export type NotificationType =
@@ -54,6 +56,7 @@ export const NotificationEntityType = {
   GOAL: 'goal',
   COMMUNITY_GOAL: 'communityGoal',
   CONSENT: 'consent',
+  CONTACT_REQUEST: 'contactRequest',
 } as const;
 
 export type NotificationEntityType =
