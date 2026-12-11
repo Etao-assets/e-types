@@ -96,6 +96,13 @@ export const GroupPortfolioSchema = z.object({
   day1Return:                z.number(),
   totalReturn:               z.number(),
   holdingsCount:             z.number().int(),
+  /**
+   * The circle's members have started investing in it: true when at least one
+   * current member has money invested in this circle's goal. Decoration only:
+   * the app shows such a circle with a premium (gold) look. It unlocks nothing
+   * and is not tied to coins or the contest. Absent from older servers.
+   */
+  investingCircle:           z.boolean().optional(),
   /** @deprecated v4: no longer sent — see `groupCoins`. */
   groupCoinsEarned:          z.number().int().optional(),
   /** @deprecated v4: no longer sent — see `groupCoins.qualifyAt`. */
