@@ -55,6 +55,12 @@ export const GoalListItemGroupInvestmentSchema = z.object({
   totalInvestedByGroup: z.number(), // Decimal — do not use as Float
   groupTargetAmt: z.number(), // Decimal — sum of all active members' targetAmt
   groupCompletionPercentage: z.number(), // 0–100, rounded to 2 dp
+  /**
+   * Same yes/no as `portfolio.group.investingCircle` on the circle screen: the
+   * circle's members have started investing in it. Decoration only (premium
+   * look of the circle card). Absent from older servers.
+   */
+  investingCircle: z.boolean().optional(),
 });
 
 /** Lightweight goal summary returned by the getAllGoals list endpoint */
