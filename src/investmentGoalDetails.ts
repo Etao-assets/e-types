@@ -189,7 +189,7 @@ export const GroupDetailSchema = z.object({
 });
 
 /** A single entry in the memberManagement.members array.
- *  Confirmed members carry investmentGoalId/investedAmount/targetAmt.
+ *  Confirmed members carry investmentGoalId/investedAmount/targetAmt/investorReady.
  *  Pending/declined invitations carry invitationId/inviteCode/sentAt/etc.
  */
 export const MemberEntrySchema = z.object({
@@ -207,6 +207,9 @@ export const MemberEntrySchema = z.object({
   coinsEarned:      z.number().int().optional(), // @deprecated v4: no longer sent — coins belong to the circle
   joinedAt:         z.coerce.date().nullable().optional(),
   targetAmt:        z.number().nullable().optional(), // Decimal
+  // true exactly when this member's BSE account (UCC) status is ACTIVE, false otherwise.
+  // Sent on confirmed members only, never on invitation rows. Recognition only: it unlocks nothing.
+  investorReady:    z.boolean().optional(),
   // Invitation-specific fields
   invitationId:  z.string().optional(),
   inviteCode:    z.string().optional(),
