@@ -8,6 +8,14 @@ export enum WebviewScreenPurpose {
   SXP_REG_2FA = 'sxp_reg_2fa',
   MANDATE_CANCEL_2FA = 'mandate_cancel_2fa',
   SXP_CANCEL_2FA = 'sxp_cancel_2fa',
+  /**
+   * MF redemption (Phase 10): BSE's `verify_order_new` page for a REDEMPTION
+   * order. Its own purpose, never ORDER_PLACE_2FA — that one steers the app
+   * into the payment flow on the purchase 2FA push, and a sale has no payment.
+   * The webview advances on the silent `redemption_status_updated` push whose
+   * `event` is a post-2FA stage (`sent_to_rta`, `queued_for_rta`, …).
+   */
+  REDEMPTION_2FA = 'redemption_2fa',
 }
 
 // --- Schemas ---

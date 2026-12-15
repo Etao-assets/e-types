@@ -100,4 +100,5 @@ export enum NAVIGATION {
   MY_REFERRALS = 'my-referrals',
   STORY_VIEWER = 'story-viewer',
   ACCOUNT_VERIFICATION = 'account-verification', // Plan 56: every BSE check of an account that is not active yet (GET /ucc/verification)
+  REDEEM_INVESTMENT = 'redeem-investment', // MF redemption (Phase 10): sell units of one holding — opened from the By Fund sheet's Redeem button
 }
